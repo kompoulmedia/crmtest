@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Northstar CRM</title>
+    <meta
+      name="description"
+      content="Northstar CRM is a lightweight customer relationship manager for tracking pipeline, accounts, and follow-ups."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand-block">
+          <div class="brand-mark">N</div>
+          <div>
+            <p class="eyebrow">Revenue Workspace</p>
+            <h1>Northstar CRM</h1>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Primary">
+          <button class="nav-link active">Overview</button>
+          <button class="nav-link">Pipeline</button>
+          <button class="nav-link">Accounts</button>
+          <button class="nav-link">Tasks</button>
+          <button class="nav-link">Reports</button>
+        </nav>
+
+        <section class="sidebar-panel">
+          <p class="panel-label">This week</p>
+          <div class="mini-stat">
+            <span>Qualified deals</span>
+            <strong id="qualified-count">0</strong>
+          </div>
+          <div class="mini-stat">
+            <span>Tasks due today</span>
+            <strong id="due-today-count">0</strong>
+          </div>
+          <div class="mini-stat">
+            <span>Pipeline value</span>
+            <strong id="pipeline-total">$0</strong>
+          </div>
+        </section>
+
+        <section class="sidebar-panel spotlight">
+          <p class="panel-label">Team pulse</p>
+          <h2>Keep every account moving.</h2>
+          <p>
+            Track priority deals, active relationships, and next actions from one
+            calm workspace.
+          </p>
+        </section>
+      </aside>
+
+      <main class="main-content">
+        <header class="hero">
+          <div>
+            <p class="eyebrow">Customer operations</p>
+            <h2>Pipeline clarity without the enterprise bloat.</h2>
+            <p class="hero-copy">
+              A focused CRM for managing leads, account value, and follow-up
+              rhythm. Data is stored locally in your browser, so this deploy works
+              out of the box.
+            </p>
+          </div>
+
+          <div class="hero-actions">
+            <button id="seed-reset" class="ghost-button">Reset demo data</button>
+            <button id="focus-high-value" class="primary-button">
+              Show high-value deals
+            </button>
+          </div>
+        </header>
+
+        <section class="stats-grid" aria-label="Key metrics">
+          <article class="stat-card">
+            <span>Open revenue</span>
+            <strong id="open-revenue">$0</strong>
+            <small>Across all non-closed opportunities</small>
+          </article>
+          <article class="stat-card">
+            <span>Win rate</span>
+            <strong id="win-rate">0%</strong>
+            <small>Closed won vs closed total</small>
+          </article>
+          <article class="stat-card">
+            <span>Active accounts</span>
+            <strong id="active-accounts">0</strong>
+            <small>Customers currently being managed</small>
+          </article>
+          <article class="stat-card accent">
+            <span>Urgent tasks</span>
+            <strong id="urgent-tasks">0</strong>
+            <small>Tasks due in the next 48 hours</small>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <section class="panel pipeline-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="panel-label">Pipeline board</p>
+                <h3>Deal stages</h3>
+              </div>
+              <span class="pill">Live totals</span>
+            </div>
+            <div id="pipeline-board" class="pipeline-board" aria-live="polite"></div>
+          </section>
+
+          <section class="panel form-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="panel-label">Create record</p>
+                <h3>Add a contact</h3>
+              </div>
+            </div>
+
+            <form id="contact-form" class="contact-form">
+              <label>
+                Full name
+                <input type="text" name="name" placeholder="Avery Parker" required />
+              </label>
+              <label>
+                Company
+                <input type="text" name="company" placeholder="Helio Labs" required />
+              </label>
+              <label>
+                Email
+                <input
+                  type="email"
+                  name="email"
+                  placeholder="avery@heliolabs.com"
+                  required
+                />
+              </label>
+              <label>
+                Stage
+                <select name="stage">
+                  <option>Lead</option>
+                  <option>Qualified</option>
+                  <option>Proposal</option>
+                  <option>Negotiation</option>
+                  <option>Closed Won</option>
+                </select>
+              </label>
+              <label>
+                Deal value
+                <input type="number" name="value" min="0" step="1000" value="18000" />
+              </label>
+              <label>
+                Next touch
+                <input type="date" name="nextStepDate" required />
+              </label>
+              <button type="submit" class="primary-button wide">Add contact</button>
+            </form>
+          </section>
+        </section>
+
+        <section class="workspace-grid">
+          <section class="panel accounts-panel">
+            <div class="panel-heading split">
+              <div>
+                <p class="panel-label">Accounts</p>
+                <h3>Relationship tracker</h3>
+              </div>
+              <label class="search-input">
+                <span>Search</span>
+                <input
+                  id="search-input"
+                  type="search"
+                  placeholder="Name, company, owner"
+                />
+              </label>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Contact</th>
+                    <th>Stage</th>
+                    <th>Owner</th>
+                    <th>Value</th>
+                    <th>Next step</th>
+                  </tr>
+                </thead>
+                <tbody id="accounts-table"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="right-rail">
+            <section class="panel tasks-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="panel-label">Execution</p>
+                  <h3>Task rhythm</h3>
+                </div>
+              </div>
+              <ul id="task-list" class="task-list"></ul>
+            </section>
+
+            <section class="panel activity-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="panel-label">Activity</p>
+                  <h3>Latest updates</h3>
+                </div>
+              </div>
+              <ul id="activity-feed" class="activity-feed"></ul>
+            </section>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <template id="pipeline-column-template">
+      <article class="stage-column">
+        <header>
+          <div>
+            <p class="stage-name"></p>
+            <strong class="stage-total"></strong>
+          </div>
+          <span class="stage-count"></span>
+        </header>
+        <div class="stage-cards"></div>
+      </article>
+    </template>
+
+    <template id="deal-card-template">
+      <article class="deal-card">
+        <div class="deal-card-top">
+          <strong class="deal-name"></strong>
+          <span class="deal-owner"></span>
+        </div>
+        <p class="deal-company"></p>
+        <div class="deal-card-bottom">
+          <span class="deal-value"></span>
+          <span class="deal-date"></span>
+        </div>
+      </article>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
